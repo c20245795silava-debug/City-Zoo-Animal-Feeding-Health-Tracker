@@ -6,5 +6,6 @@ return [
         'African Lion' => 10,
         'American Cow' => 30,
         'Megalodon' => 100,
+        'Siberian Tiger' => 100,
     ],
 ];

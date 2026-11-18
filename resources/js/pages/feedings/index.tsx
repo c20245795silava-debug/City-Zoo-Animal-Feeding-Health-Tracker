@@ -47,7 +47,8 @@ interface FeedingIndexProps {
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Feeding records', href: '/feeding-logs' }];
 
 function formatDate(date: string): string {
-    return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(`${date}T00:00:00`));
+    const [year, month, day] = date.slice(0, 10).split('-').map(Number);
+    return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(year, month - 1, day));
 }
 
 function formatTime(time: string): string {

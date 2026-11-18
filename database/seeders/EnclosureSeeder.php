@@ -9,7 +9,7 @@ class EnclosureSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Savannah', 'Rainforest', 'Aquatic'] as $zoneName) {
+        foreach (['Savannah', 'Rainforest', 'Aquatic', 'Tropical Forests and Grasslands', 'Wetland', 'Grassland Zone'] as $zoneName) {
             Enclosure::query()->firstOrCreate(['zone_name' => $zoneName]);
         }
     }

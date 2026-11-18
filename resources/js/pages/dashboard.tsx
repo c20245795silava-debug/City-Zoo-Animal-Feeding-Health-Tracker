@@ -39,7 +39,8 @@ interface DashboardProps {
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Dashboard', href: '/dashboard' }];
 
 function formatDate(date: string): string {
-    return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(`${date}T00:00:00`));
+    const [year, month, day] = date.slice(0, 10).split('-').map(Number);
+    return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(year, month - 1, day));
 }
 
 function formatTime(time: string): string {
@@ -246,17 +247,25 @@ export default function Dashboard({ summary, speciesBreakdown, recentFeedings }:
                             <PawPrint className="size-5" />
                         </div>
                         <div>
-                            <h2 className="font-semibold">Welcome to your care hub</h2>
-                            <p className="text-muted-foreground mt-1 text-sm">Start by adding an animal to the zoo directory.</p>
+                            <h2 className="font-semibold">Keep care moving</h2>
+                            <p className="text-muted-foreground mt-1 text-sm">Update the animal directory or record today’s feeding activity.</p>
                         </div>
                     </div>
-                    <Button asChild className="shrink-0">
-                        <Link href="/animals/create">
-                            <Plus />
-                            Register an animal
-                            <ArrowRight />
-                        </Link>
-                    </Button>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                        <Button asChild variant="outline" className="shrink-0">
+                            <Link href="/animals/create">
+                                <Plus />
+                                Register animal
+                            </Link>
+                        </Button>
+                        <Button asChild className="shrink-0">
+                            <Link href="/feeding-logs/create">
+                                <Salad />
+                                Log a feeding
+                                <ArrowRight />
+                            </Link>
+                        </Button>
+                    </div>
                 </section>
 
                 {summary.vetReviewCount > 0 && (

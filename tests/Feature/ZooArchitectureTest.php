@@ -11,6 +11,7 @@ use App\Models\Zookeeper;
 use Database\Seeders\EnclosureSeeder;
 use Database\Seeders\ZooReferenceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -30,6 +31,19 @@ class ZooArchitectureTest extends TestCase
         ])->assertCreated()
             ->assertJsonPath('animal_tag_id', 'LION-01')
             ->assertJsonPath('species', 'Lion');
+    }
+
+    public function test_animal_updates_normalize_tags_and_sanitize_species(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $animal = $this->createAnimal('LION-11', 'Lion');
+
+        $this->putJson(route('animals.update', $animal), [
+            'animal_tag_id' => '  lion-12 ',
+            'species' => '<b>White Lion</b>',
+        ])->assertOk()
+            ->assertJsonPath('animal_tag_id', 'LION-12')
+            ->assertJsonPath('species', 'White Lion');
     }
 
     public function test_animal_create_page_renders_with_enclosure_options(): void
@@ -139,12 +153,20 @@ class ZooArchitectureTest extends TestCase
 
     public function test_feeding_create_page_renders_with_dependencies_and_daily_limits(): void
     {
+        $this->travelTo(Carbon::parse('2026-11-09 12:00:00'));
         config()->set('zoo.daily_feed_limits_kg', ['Lion' => 10]);
         $this->actingAs(User::factory()->create());
         $animal = $this->createAnimal('LION-06', 'Lion');
         $keeper = Zookeeper::create(['name' => 'Keeper']);
         $feed = FeedType::create(['name' => 'Meat']);
-        FeedingLog::create($this->feedingLogPayload($animal, $keeper, $feed, 2));
+        FeedingLog::create([
+            ...$this->feedingLogPayload($animal, $keeper, $feed, 8),
+            'feeding_date' => '2026-11-08',
+        ]);
+        FeedingLog::create([
+            ...$this->feedingLogPayload($animal, $keeper, $feed, 2),
+            'feeding_date' => '2026-11-09',
+        ]);
 
         $this->get(route('feeding-logs.create'))
             ->assertOk()
@@ -235,6 +257,23 @@ class ZooArchitectureTest extends TestCase
         ]);
 
         $response->assertCreated()
+            ->assertJsonPath('health_condition', 'Poor')
+            ->assertJsonPath('vet_check_required', true);
+    }
+
+    public function test_updating_health_to_poor_forces_a_vet_check_even_if_unchecked(): void
+    {
+        config()->set('zoo.daily_feed_limits_kg', ['Lion' => 10]);
+        $this->actingAs(User::factory()->create());
+        $animal = $this->createAnimal('LION-12', 'Lion');
+        $keeper = Zookeeper::create(['name' => 'Keeper']);
+        $feed = FeedType::create(['name' => 'Meat']);
+        $log = FeedingLog::create($this->feedingLogPayload($animal, $keeper, $feed, 2));
+
+        $this->putJson(route('feeding-logs.update', $log), [
+            'health_condition' => '<b>Poor</b>',
+            'vet_check_required' => false,
+        ])->assertOk()
             ->assertJsonPath('health_condition', 'Poor')
             ->assertJsonPath('vet_check_required', true);
     }
