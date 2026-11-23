@@ -8,5 +8,7 @@ return [
         'Megalodon' => 100,
         'Siberian Tiger' => 100,
         'Elephant' => 100,
+        'Ostrich' => 50,
+        'Lion' => 100,
     ],
 ];

@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { ArrowLeft, ArrowRight, MapPin, PawPrint, Plus, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, MapPin, PawPrint, Pencil, Plus, Search, X } from 'lucide-react';
 import { useState } from 'react';
 
 interface Animal {
@@ -202,13 +202,22 @@ export default function AnimalIndex({ animals, filters }: AnimalIndexProps) {
                                                     new Date(animal.created_at),
                                                 )}
                                             </span>
-                                            <Link
-                                                href={route('feeding-logs.create')}
-                                                className="inline-flex items-center gap-1 font-medium text-emerald-800 transition-colors hover:text-emerald-950 dark:text-emerald-300 dark:hover:text-emerald-100"
-                                            >
-                                                Log a feeding
-                                                <ArrowRight className="size-3.5" />
-                                            </Link>
+                                            <div className="flex items-center gap-3">
+                                                <Link
+                                                    href={route('animals.edit', animal.id)}
+                                                    className="inline-flex items-center gap-1 font-medium text-emerald-800 transition-colors hover:text-emerald-950 dark:text-emerald-300 dark:hover:text-emerald-100"
+                                                >
+                                                    <Pencil className="size-3.5" />
+                                                    Edit
+                                                </Link>
+                                                <Link
+                                                    href={route('feeding-logs.create')}
+                                                    className="inline-flex items-center gap-1 font-medium text-emerald-800 transition-colors hover:text-emerald-950 dark:text-emerald-300 dark:hover:text-emerald-100"
+                                                >
+                                                    Log a feeding
+                                                    <ArrowRight className="size-3.5" />
+                                                </Link>
+                                            </div>
                                         </div>
                                     </CardContent>
                                 </Card>
