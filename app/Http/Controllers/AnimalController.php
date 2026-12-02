@@ -6,7 +6,7 @@ use App\Http\Requests\StoreAnimalRequest;
 use App\Http\Requests\UpdateAnimalRequest;
 use App\Models\Animal;
 use App\Models\Enclosure;
-use App\Services\ZooService;
+use App\Services\AnimalService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -59,7 +59,7 @@ class AnimalController extends Controller
         ]);
     }
 
-    public function store(StoreAnimalRequest $request, ZooService $service): JsonResponse|RedirectResponse
+    public function store(StoreAnimalRequest $request, AnimalService $service): JsonResponse|RedirectResponse
     {
         $animal = $service->createAnimal($request->validated());
 
@@ -70,7 +70,7 @@ class AnimalController extends Controller
         return to_route('animals.index')->with('success', 'Animal registered successfully.');
     }
 
-    public function update(UpdateAnimalRequest $request, string $id, ZooService $service): JsonResponse|RedirectResponse
+    public function update(UpdateAnimalRequest $request, string $id, AnimalService $service): JsonResponse|RedirectResponse
     {
         $animal = Animal::query()->findOrFail($id);
         $animal = $service->updateAnimal($animal, $request->validated());

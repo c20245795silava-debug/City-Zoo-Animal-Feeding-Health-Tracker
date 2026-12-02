@@ -129,11 +129,10 @@ export default function Dashboard({ summary, speciesBreakdown, recentFeedings }:
                                 <p className="text-muted-foreground mt-1 text-xs">Feeding logs marked for review</p>
                             </div>
                             <div
-                                className={`rounded-xl p-2.5 ${
-                                    summary.vetReviewCount > 0
+                                className={`rounded-xl p-2.5 ${summary.vetReviewCount > 0
                                         ? 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300'
                                         : 'bg-muted text-muted-foreground'
-                                }`}
+                                    }`}
                             >
                                 <ShieldAlert className="size-5" />
                             </div>

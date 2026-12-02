@@ -14,12 +14,13 @@ class ZookeeperController extends Controller
     public function index(): Response
     {
         return Inertia::render('settings/zookeepers', [
-            'zookeepers' => Zookeeper::query()->orderBy('name')->orderBy('id')->get(['id', 'name']),
+            'zookeepers' => Zookeeper::query()->orderBy('name')->orderBy('id')->get(['id', 'name']), // correct
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        // this must be done n ur service class with form request validation
         if (is_string($request->input('name'))) {
             $request->merge(['name' => trim(strip_tags($request->input('name')))]);
         }
