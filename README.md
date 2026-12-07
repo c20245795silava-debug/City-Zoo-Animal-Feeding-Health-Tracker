@@ -24,3 +24,24 @@ npm run format:check
 npx eslint .
 npm run build:ssr
 ```
+
+## Railway deployment
+
+The root `railway.json` configures the Railpack builder, frontend build, Laravel
+start command, health check, and production migrations. In the Railway service
+variables, set `RAILPACK_INSTALL_CMD` to:
+
+```text
+composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader && npm ci --no-audit --no-fund --include=dev
+```
+
+Set `APP_KEY` to a generated Laravel key, `APP_ENV=production`,
+`APP_DEBUG=false`, and `APP_URL` to the public Railway URL. Add a Railway
+PostgreSQL service and set `DB_CONNECTION=pgsql` and `DB_URL` to that service's
+`DATABASE_URL` reference. This avoids relying on the ephemeral SQLite file in
+the deployment container.
+
+If dependency installation still exits with code 137, Railway is terminating
+the install for exceeding the build container's memory limit. Increase the
+service's build memory/resources in Railway; code 137 cannot be fixed by
+changing the app's run command.
