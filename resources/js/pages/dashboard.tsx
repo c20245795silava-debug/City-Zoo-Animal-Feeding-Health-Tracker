@@ -68,7 +68,7 @@ export default function Dashboard({ summary, speciesBreakdown, recentFeedings }:
                             </Badge>
                             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">A healthier day starts with good care.</h1>
                             <p className="mt-3 max-w-xl text-sm leading-6 text-emerald-50/75 sm:text-base">
-                                Keep animal records, feeding activity, and health follow-ups in view—all in one place.
+                                Keep animal records, feeding activity, and health follow-ups in view all in one place.
                             </p>
                         </div>
                         <div className="flex shrink-0 items-center gap-2 text-sm text-emerald-50/80 md:pb-1">

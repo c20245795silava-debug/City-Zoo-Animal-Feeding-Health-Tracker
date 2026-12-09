@@ -4,6 +4,9 @@ use Illuminate\Support\Str;
 
 $databaseConnection = env('DB_CONNECTION', 'sqlite');
 $databaseName = env('DB_DATABASE');
+$mysqlSslCaOption = defined('Pdo\Mysql::ATTR_SSL_CA')
+    ? Pdo\Mysql::ATTR_SSL_CA
+    : PDO::MYSQL_ATTR_SSL_CA;
 
 if (strcasecmp(trim((string) $databaseName), 'City Zoo Animal Feeding & Health Tracker') === 0) {
     $databaseConnection = 'sqlite';
@@ -66,7 +69,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                $mysqlSslCaOption => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 
@@ -86,7 +89,7 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                $mysqlSslCaOption => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 
